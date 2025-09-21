@@ -1,0 +1,21 @@
+import { createRouter, createWebHashHistory } from "vue-router";
+
+//制定路由规则
+
+const router = createRouter({
+    //设置路由的模式
+    history: createWebHashHistory(),
+    routes: [
+        {
+            path: '/',
+            name: 'main',
+            component: () => import("@/views/Main.vue"),
+        }
+    ]
+
+
+})
+
+
+
+export default router
