@@ -15,3 +15,15 @@ import("@/views/Main.vue") 是 ES6 的动态导入语法，它会返回一个 Pr
 在 Element Plus 中遍历图标时，不需要完全放弃 <el-icon>，而是可以结合 动态组件 来实现，核心是通过 :is 属性动态渲染不同的图标组件。
 动态组件 :is：
 <component :is="item.icon" /> 会根据 item.icon 的值动态渲染对应的图标组件，等价于直接写 <House />、<User /> 等。
+
+3.URL()对象
+URL() 构造函数返回一个新创建的 URL 对象，该对象表示由参数定义的 URL。有两种写法：
+new URL(url)
+new URL(url, base)
+参数：
+url：相对路径或绝对路径
+base：使用相对路径时，必须有基准地址
+import.meta.url始终表示 “当前模块文件自身的 URL 路径,每个 .vue 组件文件、.js 模块文件都是一个独立的 “模块”。
+
+4.:deep(选择器)
+是 Vue 3 中用于 穿透组件样式作用域 的特殊语法，主要解决在使用 <style scoped> 时，无法修改子组件（或第三方组件库如 Element Plus）内部样式的问题。
