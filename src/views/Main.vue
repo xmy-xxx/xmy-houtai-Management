@@ -9,15 +9,18 @@
 					<!-- 自定义组件头部 -->
 					<CommontHeader></CommontHeader>
 				</el-header>
-				<el-main class="right-main">main</el-main>
+				<el-main class="right-main">
+					<router-view></router-view>
+				</el-main>
 			</el-container>
 		</el-container>
 	</div>
 </template>
 
 <script setup>
+import Home from './Home.vue'
 import CommontAside from "../components/CommonAside.vue";
-import CommontHeader from '../components/CommonHeader.vue'
+import CommontHeader from "../components/CommonHeader.vue";
 </script>
 
 <style scoped lang="less">
@@ -29,6 +32,6 @@ import CommontHeader from '../components/CommonHeader.vue'
 	background-color: #333;
 }
 .right-main {
-	background-color: pink;
+	background-color: rgb(255, 239, 241);
 }
 </style>
