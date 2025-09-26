@@ -18,9 +18,9 @@ http.interceptors.request.use(function (config) {
 // 添加响应拦截器
 http.interceptors.response.use((res) => {
     console.log(res);
-    
     const { code, data, msg = "请求失败" } = res.data
     if (code === 200) {
+        console.log(res);
         return data
     }
     ElMessage.error(msg)
@@ -32,6 +32,8 @@ http.interceptors.response.use((res) => {
 });
 
 function request(options) {
+    console.log(options);
+
     options.method = options.method || "get";
     if (options.method.toLowerCase() === "get") {
         options.params = options.data;
@@ -44,7 +46,7 @@ function request(options) {
     //针对环境做一个处理
     if (config.env === 'prod') {
         //不能用mock
-        isMock = false; 
+        isMock = false;
         http.defaults.baseURL = config.baseApi//实例设置全局默认基地址的正确方式；
 
     } else {
