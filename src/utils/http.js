@@ -8,6 +8,8 @@ const http = axios.create({
 })
 // 添加请求拦截器
 http.interceptors.request.use(function (config) {
+    console.log(config);
+    
     // 在发送请求之前做些什么
     return config;
 }, function (error) {
@@ -37,6 +39,8 @@ function request(options) {
     options.method = options.method || "get";
     if (options.method.toLowerCase() === "get") {
         options.params = options.data;
+        console.log(options.params)
+
     }
     //对mock开关做一个处理
     let isMock = config.mock

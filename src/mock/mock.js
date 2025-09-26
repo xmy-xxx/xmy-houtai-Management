@@ -194,3 +194,5 @@ Mock.mock('/home/getChartData', 'get', getChartData)
 
 Mock.mock('/user/getUserData', 'post', userData.getUserList)
 Mock.mock('/user/deleteUser', 'get', userData.deleteUser)
+Mock.mock(/user\/addUser/, "post", userData.createUser)
+Mock.mock(/user\/editUser/, "post",userData.updateUser)

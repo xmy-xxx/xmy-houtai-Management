@@ -13,6 +13,22 @@ export const deleteUserAPI = (params) => {
     return request({
         url: '/user/deleteUser',
         method: 'get',
-        params
+        data: params
+    })
+}
+
+export const addUserAPI = (params) => {
+    return request({
+        url: '/user/addUser',
+        method: 'post',
+        data: params
+    })
+}
+
+export const editUserAPI = (params) => {
+    return request({
+        url: '/user/editUser',
+        method: 'post',
+        data: params
     })
 }
