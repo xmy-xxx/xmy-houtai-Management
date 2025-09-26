@@ -180,7 +180,7 @@ const DelData = (val) => {
 };
 //新增用户
 const action = ref("add");
-const dialogVisible = ref(true);
+const dialogVisible = ref(false);
 const formUser = reactive({});
 const userForm = ref(null);
 //表单校验规则

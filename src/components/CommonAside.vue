@@ -5,6 +5,7 @@
 			background-color="#545c64"
 			:collapse="isCollapse"
 			:collapse-transition="false"
+			:default-active="activeMenu"
 		>
 			<h3 v-show="!isCollapse">通用后台管理系统</h3>
 			<h3 v-show="isCollapse">后台</h3>
@@ -12,6 +13,8 @@
 				v-for="item in noChildren"
 				:index="item.path"
 				:key="item.path"
+				@click="handleMenu(item)"
+				
 			>
 				<el-icon>
 					<!-- 关键：通过 :is 动态渲染图标组件 -->
@@ -34,6 +37,7 @@
 						v-for="subItem in item.children"
 						:index="subItem.path"
 						:key="subItem.path"
+						@click="handleMenu(subItem)"
 					>
 						<el-icon><component :is="subItem.icon" /></el-icon>
 						<span>{{ subItem.label }}</span>
@@ -48,11 +52,13 @@
 <script setup>
 import { useAllDataStore } from "@/stores";
 import { ref, computed } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 const router = useRouter();
+const route = useRoute();
 const AllDataStore = useAllDataStore();
 const isCollapse = computed(() => AllDataStore.isCollapse);
 const width = computed(() => (isCollapse.value ? "64px" : "180px"));
+const activeMenu = computed(() => route.path);
 
 const list = ref([
 	{
@@ -101,6 +107,11 @@ const list = ref([
 
 const noChildren = computed(() => list.value.filter((item) => !item.children));
 const hasChildren = computed(() => list.value.filter((item) => item.children));
+//菜单路由跳转
+const handleMenu = (item) => {
+	router.push(item.path);
+	AllDataStore.selectMenu(item)
+};
 </script>
 
 <style lang="less">

@@ -9,6 +9,7 @@
 					<!-- 自定义组件头部 -->
 					<CommontHeader></CommontHeader>
 				</el-header>
+				<CommonTab></CommonTab>
 				<el-main class="right-main">
 					<router-view></router-view>
 				</el-main>
@@ -18,9 +19,10 @@
 </template>
 
 <script setup>
-import Home from './Home.vue'
+import Home from "./Home.vue";
 import CommontAside from "../components/CommonAside.vue";
 import CommontHeader from "../components/CommonHeader.vue";
+import CommonTab from "../components/CommonTab.vue";
 </script>
 
 <style scoped lang="less">
@@ -30,8 +32,5 @@ import CommontHeader from "../components/CommonHeader.vue";
 }
 .el-header {
 	background-color: #333;
-}
-.right-main {
-	background-color: rgb(255, 239, 241);
 }
 </style>

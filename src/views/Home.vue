@@ -286,7 +286,7 @@ onMounted(() => {
 		height: 280px;
 	}
 	.graph {
-		margin-top: 20px;
+		margin-top: 15px;
 		display: flex;
 		justify-content: space-between;
 		.el-card {
@@ -300,7 +300,7 @@ onMounted(() => {
 	justify-content: space-between;
 	.el-card {
 		width: 32%;
-		margin-bottom: 20px;
+		margin-bottom: 15px;
 		.icons {
 			width: 80px;
 			height: 80px;
