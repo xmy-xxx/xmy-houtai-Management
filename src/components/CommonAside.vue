@@ -14,7 +14,6 @@
 				:index="item.path"
 				:key="item.path"
 				@click="handleMenu(item)"
-				
 			>
 				<el-icon>
 					<!-- 关键：通过 :is 动态渲染图标组件 -->
@@ -60,57 +59,14 @@ const isCollapse = computed(() => AllDataStore.isCollapse);
 const width = computed(() => (isCollapse.value ? "64px" : "180px"));
 const activeMenu = computed(() => route.path);
 
-const list = ref([
-	{
-		path: "/home",
-		name: "home",
-		label: "首页",
-		icon: "house",
-		url: "Home",
-	},
-	{
-		path: "/mall",
-		name: "mall",
-		label: "商品管理",
-		icon: "video-play",
-		url: "Mall",
-	},
-	{
-		path: "/user",
-		name: "user",
-		label: "用户管理",
-		icon: "user",
-		url: "User",
-	},
-	{
-		path: "other",
-		label: "其他",
-		icon: "location",
-		children: [
-			{
-				path: "/page1",
-				name: "page1",
-				label: "页面1",
-				icon: "setting",
-				url: "Page1",
-			},
-			{
-				path: "/page2",
-				name: "page2",
-				label: "页面2",
-				icon: "setting",
-				url: "Page2",
-			},
-		],
-	},
-]);
+const list = computed(() => AllDataStore.menuList);
 
 const noChildren = computed(() => list.value.filter((item) => !item.children));
 const hasChildren = computed(() => list.value.filter((item) => item.children));
 //菜单路由跳转
 const handleMenu = (item) => {
 	router.push(item.path);
-	AllDataStore.selectMenu(item)
+	AllDataStore.selectMenu(item);
 };
 </script>
 

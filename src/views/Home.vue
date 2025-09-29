@@ -152,7 +152,7 @@ const getCountData = async () => {
 //右下角数据-图表
 const getChartData = async () => {
 	const { orderData, videoData, userData } = await getChartDataAPI();
-	console.log(orderData, userData);
+	// console.log(orderData, userData);
 	// ChartData.value = res;
 	//对第一个图表进行x轴和series赋值
 	xOptions.xAxis.data = orderData.date;

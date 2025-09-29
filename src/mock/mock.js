@@ -1,5 +1,6 @@
 import Mock from "mockjs";
 import userData from './mockData/user'
+import loginData from './mockData/login'
 
 //hometable数据
 const getTableData = () => {
@@ -196,3 +197,4 @@ Mock.mock('/user/getUserData', 'post', userData.getUserList)
 Mock.mock('/user/deleteUser', 'get', userData.deleteUser)
 Mock.mock(/user\/addUser/, "post", userData.createUser)
 Mock.mock(/user\/editUser/, "post",userData.updateUser)
+Mock.mock(/permission\/getMenu/, "post",loginData.getMenu)

@@ -47,3 +47,20 @@ el-table 通过 :data 接收数组数据源后，内部会自动循环这个数�
 对用户来说，你只需要提供数据源（tableData），不需要写 v-for="row in tableData" 这种手动遍历代码 ——el-table 已经帮你做了。
 
 **el-table-column 处理列：动态列需要手动 v-for 定义，但列内容会被自动复用在每一行
+
+8.动态路由
+router.addRoute() 本身是 “添加路由” 的函数（核心功能是往路由表中注册新路由），而它的 返回值是一个 “移除该路由” 的函数（附加功能，用于后续清理）。这两者不矛盾 —— 就像 “你在图书馆登记新书时，工作人员会同时给你一张‘退订单’，需要时可以用这张单子把书从登记册中删除”。
+// 1. 调用 addRoute 添加路由（核心操作：添加）
+const removeUserRoute = router.addRoute("main", { 
+  path: '/user', 
+  component: User 
+});
+
+// 此时 /user 路由已被添加到路由表，可正常访问
+router.push('/user'); // 成功跳转
+
+// 2. 执行返回的函数（移除刚刚添加的路由）
+removeUserRoute(); // 调用后，/user 路由从路由表中被删除
+
+// 此时再访问会失败（路由已被移除）
+router.push('/user'); // 跳转失败，通常到404

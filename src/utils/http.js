@@ -8,7 +8,7 @@ const http = axios.create({
 })
 // 添加请求拦截器
 http.interceptors.request.use(function (config) {
-    console.log(config);
+    // console.log(config);
     
     // 在发送请求之前做些什么
     return config;
@@ -19,10 +19,10 @@ http.interceptors.request.use(function (config) {
 
 // 添加响应拦截器
 http.interceptors.response.use((res) => {
-    console.log(res);
+    // console.log(res);
     const { code, data, msg = "请求失败" } = res.data
     if (code === 200) {
-        console.log(res);
+        // console.log(res);
         return data
     }
     ElMessage.error(msg)
@@ -34,12 +34,12 @@ http.interceptors.response.use((res) => {
 });
 
 function request(options) {
-    console.log(options);
+    // console.log(options);
 
     options.method = options.method || "get";
     if (options.method.toLowerCase() === "get") {
         options.params = options.data;
-        console.log(options.params)
+        // console.log(options.params)
 
     }
     //对mock开关做一个处理
